@@ -20,6 +20,8 @@ use sad_spirit\pg_gateway\{
     PrimaryKeyAccess,
     SelectProxy,
     StatementType,
+    builders\FluentBuilder,
+    builders\FragmentListBuilder,
     builders\PrimaryKeyBuilder,
     exceptions\InvalidArgumentException,
     fragments\SetClauseFragment
@@ -45,6 +47,9 @@ use sad_spirit\pg_wrapper\Result;
 
 /**
  * Table gateway implementation for tables that have a primary key defined
+ *
+ * @template-covariant B of FragmentListBuilder = FluentBuilder
+ * @extends GenericTableGateway<B>
  */
 class PrimaryKeyTableGateway extends GenericTableGateway implements PrimaryKeyAccess
 {

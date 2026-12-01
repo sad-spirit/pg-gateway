@@ -35,6 +35,8 @@ use sad_spirit\pg_gateway\{
     Condition,
     FragmentList,
     TableGateway,
+    builders\FluentBuilder,
+    builders\FragmentListBuilder,
     exceptions\InvalidArgumentException,
     fragments\ClosureFragment,
     fragments\WhereClauseFragment
@@ -49,6 +51,9 @@ use sad_spirit\pg_gateway\conditions\column\{
  *
  * We assume that such a table is generally used for defining an M:N relationship and provide a method that allows
  * to replace all records related to a key from one side of relationship
+ *
+ * @template B of FragmentListBuilder = FluentBuilder
+ * @extends PrimaryKeyTableGateway<B>
  */
 class CompositePrimaryKeyTableGateway extends PrimaryKeyTableGateway
 {

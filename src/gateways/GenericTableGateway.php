@@ -53,7 +53,7 @@ use sad_spirit\pg_wrapper\{
 /**
  * A generic implementation of TableGateway
  *
- * @template B of FragmentListBuilder = FluentBuilder
+ * @template-covariant B of FragmentListBuilder = FluentBuilder
  * @implements TableGateway<B>
  * @psalm-import-type FragmentsInput from TableGateway
  */

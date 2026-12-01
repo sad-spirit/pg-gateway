@@ -20,7 +20,7 @@ use sad_spirit\pg_wrapper\Result;
 /**
  * Interface for table data gateways
  *
- * @template B of builders\FragmentListBuilder = builders\FluentBuilder
+ * @template-covariant B of builders\FragmentListBuilder = builders\FluentBuilder
  * @psalm-type FragmentsInput = null|Fragment|FragmentBuilder|iterable<Fragment|FragmentBuilder>
  */
 interface TableGateway extends TableAccessor
